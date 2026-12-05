@@ -1,7 +1,7 @@
 package org.example.entity;
 
 public class Client {
-    private long id;
+    private final long  id;
     private String apiKey;
     private int tokenLimit;
     private boolean isActive;
@@ -10,7 +10,7 @@ public class Client {
         if(apiKey == null) {
             throw new IllegalArgumentException("apiKey cannot be null");
         }
-        if(tokenLimit <= 0) {
+        if(tokenLimit < 0) {
             throw new IllegalArgumentException("tokenLimit cannot be negative");
         }
         if(apiKey.isBlank()) {
@@ -39,9 +39,18 @@ public class Client {
         isActive = active;
     }
     public void setTokenLimit(int tokenLimit) {
+        if (tokenLimit < 0) {
+            throw new IllegalArgumentException("tokenLimit cannot be negative");
+        }
         this.tokenLimit = tokenLimit;
     }
     public void setApiKey(String apiKey) {
+        if(apiKey == null) {
+            throw new IllegalArgumentException("apiKey cannot be null");
+        }
+        if(apiKey.isBlank()) {
+            throw new IllegalArgumentException("apiKey cannot be empty");
+        }
         this.apiKey = apiKey;
     }
 
